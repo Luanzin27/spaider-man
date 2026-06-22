@@ -1,0 +1,244 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    overflow-x: hidden;
+
+    /* 🔥 fundo base preto */
+    background: #000;
+}
+
+/* =========================
+   FUNDO CINEMATOGRÁFICO HD
+========================= */
+.ragnar{
+    position: relative;
+
+    background-image: url("assets/spiderman.jpeg");
+
+    background-size: 108%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: contrast(1.15) saturate(1.2) brightness(1.05);
+
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+
+    color: rgba(255, 153, 0, 0.95);
+
+    animation: parallaxMove 18s ease-in-out infinite alternate;
+}
+
+/* =========================
+   🔥 FUNDO PRETO CINEMATOGRÁFICO (SCROLL LAYER)
+========================= */
+body::before{
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background: radial-gradient(
+        circle at center,
+        rgba(0,0,0,0.35) 0%,
+        rgba(0,0,0,0.75) 60%,
+        rgba(0,0,0,0.95) 100%
+    );
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* overlay extra pra dar “profundidade de cinema” */
+body::after{
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0,0,0,0.25);
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =========================
+   VINHETA SOBRE O FUNDO
+========================= */
+.ragnar::before{
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background: radial-gradient(
+        circle at center,
+        rgba(255,255,255,0.02) 0%,
+        rgba(0,0,0,0.10) 40%,
+        rgba(0,0,0,0.55) 100%
+    );
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* animação leve do fundo */
+@keyframes parallaxMove{
+    from{
+        background-position: center;
+    }
+    to{
+        background-position: center top;
+    }
+}
+
+/* =========================
+   TIPOGRAFIA CINEMA
+========================= */
+@font-face{
+    font-family: "avatar1";
+    src: url("assets/TorukscRegular-z8MA1.ttf");
+}
+
+h1, h2{
+    font-family: "avatar1";
+    font-weight: 400;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 12px rgba(255, 0, 0, 0.6),
+        0 0 24px rgba(241, 0, 0, 0.25);
+}
+
+h2::after{
+    content: "";
+
+    display: block;
+
+    width: 120px;
+    height: 2px;
+
+    margin-top: 10px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0,170,255,.9),
+        transparent
+    );
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.divPassaro{
+    width: 100%;
+    position: absolute;
+    height: 200vh;
+}
+
+.passaro{
+    position: sticky;
+    top: 0;
+}
+
+section{
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 2rem;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================
+   CARD GLASS PREMIUM
+========================= */
+.mensagem{
+    background: rgba(0,0,0,.22);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    border-radius: 18px;
+
+    padding: 1rem 1.5rem;
+
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.35),
+        inset 0 1px 1px rgba(255,255,255,.08);
+
+    font-size: 1rem;
+
+    max-width: 700px;
+}
+
+/* =========================
+   TÍTULO
+========================= */
+.akon h1{
+    font-size: 12vw;
+    width: min-content;
+    line-height: .9;
+}
+
+/* =========================
+   ÁGUA
+========================= */
+.agua{
+    align-items: flex-end;
+    padding: 4vw;
+}
+
+.agua h2{
+    font-size: 7vw;
+
+    color: #7edbff;
+
+    text-shadow:
+        0 0 18px rgba(126,219,255,.9),
+        0 0 40px rgba(126,219,255,.35);
+}
+
+.agua h2:nth-child(1){
+    text-align: right;
+}
+
+/* =========================
+   TERRA
+========================= */
+.terra{
+    font-size: 4vw;
+}
+
+.terra h2{
+    text-align: center;
+}
+
+/* =========================
+   THREE.JS
+========================= */
+#container3D{
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
